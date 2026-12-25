@@ -1,0 +1,11 @@
+{
+  "name": "So‘zlardan guldasta",
+  "short_name": "Guldasta",
+  "lang": "uz",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060405",
+  "theme_color": "#060405",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}
