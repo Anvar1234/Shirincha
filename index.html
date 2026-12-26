@@ -278,5 +278,29 @@ cv.addEventListener('webglcontextlost',e=>e.preventDefault());
 cv.addEventListener('webglcontextrestored',()=>location.reload());
 }
 </script>
+<style>
+#music{position:fixed;left:0;bottom:0;width:200px;height:200px;border:0;opacity:0;pointer-events:none}
+#sound{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border:1px solid #ffffff2e;border-radius:50%;background:#1a1015b3;color:var(--soft);font-size:20px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sound.on{color:var(--pink);border-color:currentColor}
+</style>
+<div id="music" aria-hidden="true"></div>
+<button id="sound" type="button" aria-label="Musiqa" aria-pressed="false">♪</button>
+<script>
+/* music: Golden Brown, played through YouTube; only the sound is presented */
+{
+let player,ready=false,started=false;const btn=document.getElementById('sound');
+const play=()=>{if(ready&&!started){player.unMute();player.setVolume(70);player.playVideo()}};
+window.onYouTubeIframeAPIReady=()=>{
+  player=new YT.Player('music',{width:200,height:200,videoId:'KR4AnuwQg7Y',playerVars:{autoplay:1,playsinline:1,controls:0,disablekb:1,rel:0},events:{
+    onReady(){ready=true;player.getIframe().tabIndex=-1;play()},
+    onStateChange(e){const on=e.data==YT.PlayerState.PLAYING;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);if(e.data==YT.PlayerState.PLAYING)started=true;if(e.data==YT.PlayerState.ENDED){player.seekTo(0);player.playVideo()}}
+  }});
+};
+btn.addEventListener('click',()=>{if(!ready)return;if(player.getPlayerState()==YT.PlayerState.PLAYING)player.pauseVideo();else{player.unMute();player.playVideo()}});
+// browsers may block sound until the visitor touches the page: the first tap starts it
+for(const t of['pointerup','click','keydown'])addEventListener(t,play);
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.async=true;document.head.append(s);
+}
+</script>
 </body>
 </html>
